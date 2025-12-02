@@ -1,0 +1,412 @@
+
+
+:root {
+    /* Colors (from style guide + accessible variants) */
+    --clr-white: hsl(0 100% 100%);
+    --clr-bg: hsl(275 100% 97%);
+    /* Purple 100 (light page bg) */
+    --clr-card: hsl(0 0% 100%);
+    /* card surface (white) */
+    --clr-primary: hsl(292 16% 49%);
+    /* Purple 600 (accent) */
+    --clr-900: hsl(292 42% 14%);
+
+        --clr-200: hsl(275 33% 92%);
+    /* Purple 950 (dark text / headings) */
+
+    /* Text / UI */
+    --clr-text: color-mix(in srgb, var(--clr-900) 86%, black 0%);
+    /* deep text */
+    --clr-muted: hsl(275 20% 60%);
+
+
+
+    /* Spacing scale */
+    --space-xxx: 0.25rem;
+    --space-xx: 0.5rem;
+    --space-x: 0.75rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    /* design token */
+    --space-lg: 2.25rem;
+    --space-xl: 3rem;
+
+    /* Radii */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    /* style guide suggested radius */
+    --radius-lg: 1rem;
+
+    /* Typography */
+    --fs-base: 1rem;
+    /* 16px base */
+    --fs-scale-sm: 0.875rem;
+    --line-height: 1.6;
+    --fw-regular: 400;
+    --fw-medium: 600;
+    --fw-bold: 700;
+    --font-family: "Work Sans", system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+    /* Layout tokens */
+    --container-max: 64rem;
+    /* ~1024px sensible max for content */
+    --content-pad: var(--space-md);
+
+    /* Layers */
+    --z-base: 0;
+    --z-card: 10;
+    --z-overlay: 30;
+
+    /* Motion */
+    --motion-quick: 160ms;
+    --motion-medium: 280ms;
+    --motion-ease: cubic-bezier(.2, .9, .3, 1);
+
+    /* Accessibility helpers */
+    --focus-ring: 0 0 0 4px color-mix(in srgb, var(--clr-primary) 18%, transparent);
+}
+
+/* =========================================================
+   Global Reset & Base
+   - Keep minimal, modern, and accessible.
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:where(html, body) {
+    height: 100%;
+}
+
+html {
+    font-size: 100%;
+    /* allow user font-size scaling */
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    tab-size: 4;
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    font-weight: var(--fw-regular);
+    font-size: var(--fs-base);
+    line-height: var(--line-height);
+    color: var(--clr-text);
+
+    /* TOP: mobile SVG  
+       MIDDLE: gradient  
+       BOTTOM: solid background */
+    background:
+        url("./assets/images/background-pattern-mobile.svg") no-repeat top center,
+        radial-gradient(1200px 800px at 10% 10%, rgba(147, 122, 255, 0.06), transparent 15%),
+        var(--clr-bg);
+
+    background-size: contain, auto, auto;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-lg) var(--space-sm);
+}
+
+/* Images & media */
+img,
+picture,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Make decorative images ignored by assistive tech if not already */
+[aria-hidden="true"] {
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =========================================================
+   Utility: container (centered card layout)
+   ========================================================= */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: calc(var(--content-pad) - var(--space-sm));
+}
+
+/* =========================================================
+   FAQ: Main layout (mobile-first)
+   BEM: .faq (block) + elements
+   ========================================================= */
+.faq {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: calc(var(--space-lg) - var(--space-sm));
+    box-shadow: 0 6px 24px rgba(17, 24, 39, 0.06);
+    border: 1px solid color-mix(in srgb, var(--clr-900) 8%, transparent);
+    position: relative;
+    top: 100px;
+    z-index: var(--z-card);
+}
+
+/* Header */
+.faq__header {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    margin-bottom: var(--space-md);
+}
+
+.faq__icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 48px;
+    object-fit: contain;
+
+}
+
+.faq__title {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+    font-weight: var(--fw-bold);
+    color: var(--clr-900);
+    letter-spacing: -0.01em;
+}
+
+/* FAQ list */
+.faq__list {
+    display: grid;
+    gap: var(--space-sm);
+
+}
+
+/* =========================================================
+   FAQ: Mobile-first accordion using <details> + <summary>
+   ========================================================= */
+
+/* Remove default triangle icon from <summary> */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* FAQ item wrapper */
+.faq__item {
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--clr-200);
+}
+
+/* Summary (clickable question row) */
+.faq__question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    font-weight: var(--fw-bold);
+    color: var(--clr-900);
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+/* Hover + Focus state for questions */
+.faq__question:hover,
+.faq__question:focus-visible {
+    color: purple;
+}
+/* Toggle icon (plus/minus) — uses background-image swap */
+.faq__icon-toggle {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    background-image: url("./assets/images/icon-plus.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-image var(--motion-quick) var(--motion-ease);
+}
+
+/* When FAQ is open, switch to minus icon */
+details[open] .faq__icon-toggle {
+    background-image: url("./assets/images/icon-minus.svg");
+}
+
+/* Answer text */
+.faq__answer {
+    margin-top: var(--space-sm);
+    color: var(--clr-700);
+    line-height: 1.6;
+    padding-right: calc(var(--space-sm) + 4px);
+}
+/* =========================================================
+   Accessibility: Focus stat
+
+/* If JS sets aria-expanded but not .is-open, the above handles both. */
+
+/* Skip link support (if present in the page) */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    background: var(--clr-card);
+    color: var(--clr-900);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    z-index: var(--z-overlay);
+    transition: top 160ms ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-medium: 0ms;
+        --motion-quick: 0ms;
+    }
+
+    .faq__answer {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .faq__icon-toggle-toggle {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* =========================================================
+   Responsive breakpoints (min-width) — mobile-first enhancements
+   Breakpoints: 48em (tablet), 64em (laptop), 75em (desktop)
+   ========================================================= */
+
+/* Tablet and up: widen layout, increase spacing */
+@media (min-width: 48em) {
+
+
+    body {
+        background:
+            url("./assets/images/background-pattern-desktop.svg") no-repeat top center,
+            radial-gradient(1200px 800px at 10% 10%, rgba(147, 122, 255, 0.06), transparent 15%),
+            var(--clr-bg);
+
+        background-size: contain, auto, auto;
+        padding: var(--space-lg);
+    }
+
+    .faq {
+        padding: var(--space-xl);
+        width: min(72ch, 48rem);
+    }
+
+    .faq__list {
+        gap: var(--space-md);
+    }
+}
+
+/* Laptop: more refined card layout, subtle grid for FAQ list */
+@media (min-width: 64em) {
+    .faq {
+        width: min(82ch, 52rem);
+        padding: calc(var(--space-xl) + var(--space-sm));
+    }
+
+    .faq__list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .faq__header {
+        gap: var(--space-md);
+    }
+}
+
+/* Desktop / Large screens: center and add generous margins */
+@media (min-width: 75em) {
+    body {
+        padding-block: var(--space-xl);
+    }
+
+    .faq {
+        width: min(88ch, 56rem);
+        padding: var(--space-xl);
+        border-radius: calc(var(--radius-lg) + 0.25rem);
+        box-shadow: 0 14px 40px rgba(17, 24, 39, 0.08);
+    }
+
+    .faq__title {
+        font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+    }
+}
+
+/* =========================================================
+   Footer & Attribution — kept minimal and accessible
+   ========================================================= */
+.footer {
+    margin-top: var(--space-lg);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--clr-muted);
+    padding: var(--space-sm) 0;
+    width: 100%;
+}
+
+.attribution a {
+    color: var(--clr-primary);
+    text-decoration: none;
+    font-weight: var(--fw-medium);
+}
+
+.attribution a:hover,
+.attribution a:focus {
+    text-decoration: underline;
+    outline: none;
+}
+
+/* =========================================================
+   Utilities — small helpers for maintainability
+   ========================================================= */
+
+/* Visually hidden helper (for accessible labels) */
+.u-visually-hidden {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    clip-path: inset(50%);
+    border: 0;
+    padding: 0;
+    margin: -1px;
+}
+
+/* Truncate long text where necessary */
+.u-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Small responsive helper for icons */
+.icon-sm {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================================
+   Compatibility notes for maintainers:
+ 

@@ -1,48 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | FAQ accordion</title>
+  <!-- ✅ Basic setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Mentor | FAQ Accordion</title>
+  <link rel="stylesheet" href="./style.css">
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <!-- ✅ SEO -->
+  <meta name="description"
+    content="Frontend Mentor FAQ Accordion Challenge — expand questions to reveal answers. Built with semantic HTML for accessibility and SEO." />
+  <meta name="author" content="Your Name Here" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://your-domain.com/faq-accordion" />
+
+  <!-- ✅ Security -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="no-referrer" />
+
+  <!-- 🧠 FONT LOADING (Move from CSS to HTML) -->
+  <!-- Load Work Sans early with preconnect for faster first paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ✅ Performance -->
+  <meta http-equiv="Connection" content="keep-alive" />
+  <link rel="preload" href="/css/style.css" as="style" />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- ✅ Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
 </head>
+
 <body>
+  <!-- =========================================================
+       Main Content: Centered FAQ card — desktop-first layout
+       Semantic structure ensures accessibility & SEO clarity.
+       ========================================================= -->
+  <main class="faq">
 
-  FAQs
+    <!-- Header: icon + page title -->
+    <header class="faq__header">
+      <img src="./assets/images/icon-star.svg" alt="" class="faq__icon" aria-hidden="true" />
+      <h1 class="faq__title">FAQs</h1>
+    </header>
 
-  What is Frontend Mentor, and how will it help me?
+    <!-- FAQ List: group of expandable items -->
+    <section class="faq__list" aria-label="Frequently Asked Questions">
 
-  Frontend Mentor offers realistic coding challenges to help developers improve their 
-  frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for 
-  all levels and ideal for portfolio building.
+      <!-- FAQ Item 1 -->
+      <details class="faq__item">
+        <summary class="faq__question">
+          What is Frontend Mentor, and how will it help me?
+          <span class="faq__icon-toggle"></span>
+        </summary>
 
-  Is Frontend Mentor free?
+        <p class="faq__answer">
+          Frontend Mentor offers realistic coding challenges
+          to help developers improve their front-end skills
+          using HTML, CSS, and JavaScript. It’s ideal for all
+          levels and perfect for building a portfolio.
+        </p>
+      </details>
 
-  Yes, Frontend Mentor offers both free and premium coding challenges, with the free 
-  option providing access to a range of projects suitable for all skill levels.
+      <!-- FAQ Item 2 -->
+      <details class="faq__item">
+        <summary class="faq__question">
+          Is Frontend Mentor free?
+          <span class="faq__icon-toggle"></span>
+        </summary>
 
-  Can I use Frontend Mentor projects in my portfolio?
+        <p class="faq__answer">
+          Yes — Frontend Mentor offers both free and premium
+          challenges. The free tier provides a wide range of
+          projects suitable for all skill levels.
+        </p>
+      </details>
 
-  Yes, you can use projects completed on Frontend Mentor in your portfolio. It's an excellent
-  way to showcase your skills to potential employers!
+      <!-- FAQ Item 3 -->
+      <details class="faq__item">
+        <summary class="faq__question">
+          Can I use Frontend Mentor projects in my portfolio?
+          <span class="faq__icon-toggle"></span>
+        </summary>
 
-  How can I get help if I'm stuck on a Frontend Mentor challenge?
-  
-  The best place to get help is inside Frontend Mentor's Discord community. There's a help 
-  channel where you can ask questions and seek support from other community members.
+        <p class="faq__answer">
+          Absolutely — you can include Frontend Mentor projects
+          in your portfolio to showcase skills to potential employers.
+        </p>
+      </details>
 
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
+      <!-- FAQ Item 4 -->
+      <details class="faq__item">
+        <summary class="faq__question">
+          How can I get help if I’m stuck on a challenge?
+          <span class="faq__icon-toggle"></span>
+        </summary>
+
+        <p class="faq__answer">
+          Join Frontend Mentor’s Discord community to ask questions
+          and get support from fellow developers in the help channel.
+        </p>
+      </details>
+
+    </section>
+
+  </main>
+
+
 </body>
+
 </html>
